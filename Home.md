@@ -10,18 +10,18 @@ The goal of this implementation is to be simple, small, and functional. As such,
 * It is currently planned to only allow for an arbitrarily constant amount of sub-pattern group captures (i.e., the limit may be five, and so an NDN Trust Schema pattern like (<>)(<>)(<>)(<>)(<>)(<>)<test> would be rejected by the implementation)
 
 The rest of the implementation description is split into the following sections:
-* Brief Review of Concepts in Schematized Trust
+* I. Brief Review of Concepts in Schematized Trust
   * concepts from the schematized trust paper and how they are implemented in the library are described
-* Implementation of Baseline Regex Matching
+* II. Implementation of Baseline Regex Matching
   * the solution for baseline regex matching is described (i..e, how to match a pattern <>*<test> with the name <hi><there><test>). 
-* Implementation of Sub-pattern Group Capture
+* III. Implementation of Sub-pattern Group Capture
   * the solution for sub-pattern group capture is described (i.e., given a pattern (<>*)<test> and a name /this/is/a/test, how to recover the value of the (<>*) sub-pattern group capture, which in this case would be /this/is/a). 
-* Implementation of Sub-pattern Group Capture Referencing
+* IV. Implementation of Sub-pattern Group Capture Referencing
   * the solution for sub-pattern group capture referencing will be described (i.e., given a rule with data name pattern (<>*)<apple> and a key name pattern \0<banana>, how to correctly accept (data name, key name) pairs of the form (/*arbitrary-prefix*/apple, /*arbitrary-prefix*/banana), where both *arbitrary-prefix*'s are the exact same name.
-* Implementation of Rule Referencing
+* V. Implementation of Rule Referencing
   * the solution for rule referencing will be described (i.e., given a rule with data name pattern <test>*(<>*)<test> and key name pattern rule_reference(\0), how to invoke the rule_reference rule to check the key's name against its key locator name while also passing in the value of (<>*) for the 0th sub-pattern match in the rule_reference rule's data name)
 
-## Brief Review of Concepts in Schematized Trust
+## I. Brief Review of Concepts in Schematized Trust
 
 To help the reader, the following sections give a summary of concepts from the schematized trust paper, as well as how they are mapped into the implementation.
 
@@ -59,4 +59,4 @@ Above is given Table 1 from the schematized trust paper linked in the introducti
 
 It should also be noted that there is an extra implementation-specific component, the NDN_TRUST_SCHEMA_PADDING_COMPONENT, which is used to store sub-pattern match related information. A more detailed description of how this component assists in sub-pattern matching is given in a later section.
 
-
+## II. Implementation of Baseline Regex Matching
