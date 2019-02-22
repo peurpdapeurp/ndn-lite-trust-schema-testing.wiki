@@ -29,21 +29,24 @@ In the implementation, these elements of a schematized trust pattern definition 
 
 Above is given Table 1 from the schematized trust paper linked in the introduction, which shows the different types of trust schema pattern components. The current implementation supports all of them, and a brief description of each, as well as any limitations in its functionality in the current implementation, are given below.
 
+* <*name-value*> (NDN_TRUST_SCHEMA_SINGLE_NAME_COMPONENT)
+  * this is a single name component, so it will match any single name component with the same value as it (i.e., <test> will match /test but not /orange)
+  * this fully functions as expected
 * <> (NDN_TRUST_SCHEMA_WILDCARD_NAME_COMPONENT)
   * this is a single wildcard component, so it will match with any single name component (but will not match zero name components, i.e. a pattern <><> would not match the name /test)
   * this fully functions as expected
 * <>* (NDN_TRUST_SCHEMA_WILDCARD_NAME_COMPONENT_SEQUENCE)
   * this is a wildcard name component sequence, meaning zero or more name components are matched
   * this fully functions as expected
+* (...)
+  * this is a sub-pattern group capture
+  * *this is still in development*
 * \n (NDN_TRUST_SCHEMA_SUBPATTERN_INDEX)
   * this is a sub-pattern index reference
   * *this is still in development*
 * [func] (NDN_TRUST_SCHEMA_WILDCARD_SPECIALIZER)
   * this is a wildcard specializer; func can be replaced with a regex expression, and this component will only match single name components whose values match that regex expression
   * functionality of this component is limited by the limitations of the tiny-regex-c library; regex expressions not supported by that library will give false negatives
-* (...)
-  * this is a sub-pattern group capture
-  * *this is still in development*
 * rule(arg1, arg2...) (NDN_TRUST_SCHEMA_RULE_REF)
   * this is a rule reference
   * *this is still in development*
