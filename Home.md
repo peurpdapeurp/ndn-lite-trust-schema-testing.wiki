@@ -93,3 +93,23 @@ The key fact that allows for this solution is that the results table of the *dyn
 A walk-through of the modified algorithm that allows for sub-pattern recognition is given below; the details of implementation will be described afterwards.
 
 ### a. Walk-through of Modified Baseline Regex Matching Solution To Allow For Sub-pattern Group Capture
+
+### b. How this Algorithm has been Implemented
+
+The indexing information described in the algorithm above is encoded in trust schema pattern components using a one-byte bit-field. The values of this bit-field for trust schema pattern components is populated upon initialization of a schema pattern, and the values that this bit-field encodes are shown in the figure below:
+
+** Need to insert figure for sub-pattern match bit-field below **
+
+In order to assist in the implementation of this algorithm, the *padding schema pattern component* was added. This allows for the storage of sub-pattern capture indexing information if a sub-pattern match is at the beginning or end of the pattern.
+
+### IV. Implementation of Sub-pattern Group Capture Referencing
+
+The implementation of sub-pattern group capture referencing involves passing the sub-pattern match indexing information and a pointer to its associated data name to subsequent rule calls.
+
+This is done through the function interface used for matching (data name, key name) pairs with a trust schema rule.
+
+### V. Implementation of Rule Referencing
+
+This is still being implemented; the general idea is to have a global storage of mappings from the names of rules to their associated ndn_trust_schema_rule_t object.
+
+A rule is essentially just another name for an ndn_trust_schema_rule_t object.
