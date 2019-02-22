@@ -6,12 +6,11 @@ This repository contains a test implementation for schematized trust (which is d
 
 This implementation uses the tiny-regex-c library (which can be found here https://github.com/kokke/tiny-regex-c) for basic regex search functionality (i.e., checking for wildcard specializer matches); the higher level schematized trust parsing functionalities (like checking for wildcard name component sequences, wildcard specializers, etc) are implemented on top of this.
 
-The goal of this implementation is to be simple, small, and functional. As such, some features are not planned to be fully implemented; these limitations are listed below:
-* It is currently planned to only allow for an arbitrarily constant amount of sub-pattern group captures (i.e., the limit may be five, and so an NDN Trust Schema pattern like (<>)(<>)(<>)(<>)(<>)(<>)<test> would be rejected by the implementation)
+The goal of this implementation is to be simple, small, and functional. As such, some features are not planned to be fully implemented; these limitations are described in section I.
 
 The rest of the implementation description is split into the following sections:
-* I. Brief Review of Concepts in Schematized Trust
-  * concepts from the schematized trust paper and how they are implemented in the library are described
+* I. Brief Overview of Schematized Trust Concepts in this Implementation
+  * contains brief review of concepts from the schematized trust paper, describes how they are implemented / represented in the library
 * II. Implementation of Baseline Regex Matching
   * the solution for baseline regex matching is described (i..e, how to match a pattern <>*<test> with the name <hi><there><test>). 
 * III. Implementation of Sub-pattern Group Capture
