@@ -45,7 +45,7 @@ Above is given Table 1 from the schematized trust paper linked in the introducti
   * this fully functions as expected
 * (...)
   * this is a sub-pattern group capture
-  * *this is still in development*
+  * this functions as expected, although in order to simplify the implementation, there will be an arbitrary constant limit to how many sub-patterns captures are in a pattern
 * \n (NDN_TRUST_SCHEMA_SUBPATTERN_INDEX)
   * this is a sub-pattern index reference
   * *this is still in development*
