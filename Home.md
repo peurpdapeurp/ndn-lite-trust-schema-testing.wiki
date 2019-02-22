@@ -14,11 +14,11 @@ The rest of the implementation description is split into the following sections:
 * **II. Implementation of Baseline Regex Matching**
   * the solution for baseline regex matching is described (i..e, how to match the pattern <>\*<test> with the name \<hi\>\<there\>\<test\>). 
 * **III. Implementation of Sub-pattern Group Capture**
-  * the solution for sub-pattern group capture is described (i.e., given a pattern (<>*)<test> and a name /this/is/a/test, how to recover the value of the (<>*) sub-pattern group capture, which in this case would be /this/is/a). 
+  * the solution for sub-pattern group capture is described (i.e., given a pattern (<>\*)<test> and a name /this/is/a/test, how to recover the value of the (<>\*) sub-pattern group capture, which in this case would be /this/is/a). 
 * **IV. Implementation of Sub-pattern Group Capture Referencing**
-  * the solution for sub-pattern group capture referencing will be described (i.e., given a rule with data name pattern (<>*)<apple> and a key name pattern \0<banana>, how to correctly accept (data name, key name) pairs of the form (/*arbitrary-prefix*/apple, /*arbitrary-prefix*/banana), where both *arbitrary-prefix*'s are the exact same name.
+  * the solution for sub-pattern group capture referencing will be described (i.e., given a rule with data name pattern (<>\*)<apple> and a key name pattern \0<banana>, how to correctly accept (data name, key name) pairs of the form (/*arbitrary-prefix*/apple, /*arbitrary-prefix*/banana), where both *arbitrary-prefix*'s are the exact same name.
 * **V. Implementation of Rule Referencing**
-  * the solution for rule referencing will be described (i.e., given a rule with data name pattern <test>*(<>*)<test> and key name pattern rule_reference(\0), how to invoke the rule_reference rule to check the key's name against its key locator name while also passing in the value of (<>*) for the 0th sub-pattern match in the rule_reference rule's data name)
+  * the solution for rule referencing will be described (i.e., given a rule with data name pattern <test>(<>\*)<test> and key name pattern rule_reference(\0), how to invoke the rule_reference rule to check the key's name against its key locator name while also passing in the value of (<>\*) for the 0th sub-pattern match in the rule_reference rule's data name)
 
 ## I. Brief Overview of Schematized Trust Concepts in this Implementation
 
