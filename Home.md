@@ -20,7 +20,7 @@ The rest of the implementation description is split into the following sections:
 * **V. Implementation of Rule Referencing**
   * the solution for rule referencing will be described (i.e., given a rule with data name pattern <test>*(<>*)<test> and key name pattern rule_reference(\0), how to invoke the rule_reference rule to check the key's name against its key locator name while also passing in the value of (<>*) for the 0th sub-pattern match in the rule_reference rule's data name)
 
-## I. Brief Review of Concepts in Schematized Trust
+## I. Brief Overview of Schematized Trust Concepts in this Implementation
 
 To help the reader, the following sections give a summary of concepts from the schematized trust paper, as well as how they are mapped into the implementation.
 
