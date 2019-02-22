@@ -4,6 +4,8 @@
 
 This repository contains a test implementation for schematized trust (which is described in this paper https://named-data.net/wp-content/uploads/2015/11/schematizing_trust_ndn.pdf) for the NDN-Lite library. It is suggested to read this paper before reading this description of the NDN-Lite implementation of schematized trust.
 
+This implementation uses the tiny-regex-c library (which can be found here https://github.com/kokke/tiny-regex-c) for basic regex search functionality (i.e., checking for wildcard specializer matches); the higher level schematized trust parsing functionalities (like checking for wildcard name component sequences, wildcard specializers, etc) are implemented on top of this.
+
 The goal of this implementation is to be simple, small, and functional. As such, some features are not planned to be fully implemented; these limitations are listed below:
 * It is currently planned to only allow for an arbitrarily constant amount of sub-pattern group captures (i.e., the limit may be five, and so an NDN Trust Schema pattern like (<>)(<>)(<>)(<>)(<>)(<>)<test> would be rejected by the implementation)
 
