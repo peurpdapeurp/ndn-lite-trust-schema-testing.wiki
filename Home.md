@@ -63,12 +63,9 @@ It should also be noted that there is an extra implementation-specific component
 The solution to the implementation of baseline trust schema component matching is a well-known problem, the solution being the algorithmic technique *dynamic programming*.
 
 Resources to learn about this problem, as well as the solution currently implemented inside of the library, are listed below (there will also be a walk-through of an example pattern to name match given later in this section):
-* https://www.geeksforgeeks.org/wildcard-pattern-matching/
-  * a text description of the problem and algorithm
-* https://leetcode.com/problems/wildcard-matching/
-  * a practice problem to try to implement the solution yourself
-* https://www.youtube.com/watch?v=3ZDZ-N0EPV0
-  * a helpful video on the algorithm
+* a text description of the problem and algorithm: https://www.geeksforgeeks.org/wildcard-pattern-matching/
+* a practice problem to try to implement the solution yourself: https://leetcode.com/problems/wildcard-matching/
+* a helpful video on the algorithm: https://www.youtube.com/watch?v=3ZDZ-N0EPV0
 
 Essentially, the presence of wildcard sequence matching (in this case, the <>\* component) necessitates the checking of every possible name-to-pattern match in order to correctly get the value of a <>\* pattern component. 
 
