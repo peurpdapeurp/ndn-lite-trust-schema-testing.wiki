@@ -71,4 +71,6 @@ Essentially, the presence of wildcard sequence matching (in this case, the <>\* 
 
 As a brief illustrative example, imagine trying to match the pattern <>\*<test> against the name /whatever/test. Should this fail, since the <>\* captures both /whatever and /test, and then leaves no other name component for the <test> pattern component, or should this succeed since <>\* can just capture /whatever and let the <test> pattern component capture /test? Clearly, it should succeed, but without enumerating all possible matches of pattern to name, it is impossible to tell what the value that <>\* captures should be.
 
+The main problem is that checking every possible name-to-pattern match for a given pattern-name pair would be far too computationally expensive if done in the naive way; *dynamic programming* allows one to check all possible name-to-pattern matches with a reasonable time complexity, by using the solutions of smaller sub-matches to solve larger matches, and thereby reduce the work done by the algorithm.
+
 Below will be given a walk-through of an example name to pattern match, in order to illustrate how the general regex wildcard matching solution has been adapted for this library.
