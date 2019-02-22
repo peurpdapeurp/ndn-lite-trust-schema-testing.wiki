@@ -24,11 +24,11 @@ The rest of the implementation description is split into the following sections:
 
 To help the reader, the following sections give a summary of concepts from the schematized trust paper, as well as how they are mapped into the implementation.
 
-### How Trust Schemas are Represented
+### a. How Trust Schemas are Represented
 
 In the implementation, these elements of a schematized trust pattern definition are considered *ndn_trust_schema_pattern_component*'s. A grouping of these pattern components together creates an *ndn_trust_schema_pattern*. A grouping of two pattern's, one for a data name pattern and one for a key name pattern, creates an *ndn_trust_schema_rule*. A rule can be used to check a pair of *ndn_name_t*'s, interpreting one as a data name and one as a key name, to see if they are a match based on the rule's data name pattern and key name pattern.
 
-### Brief Description of Different Trust Schema Pattern Components
+### b. Brief Description of Different Trust Schema Pattern Components
 
 <a href="url"><img src="https://github.com/peurpdapeurp/ndn-lite-trust-schema-testing/blob/master/wiki_pics/schematized_trust_table_1.png" align="center" height="277" width="434" ></a>
 
@@ -60,6 +60,8 @@ It should also be noted that there is an extra implementation-specific component
 
 ## II. Implementation of Baseline Trust Schema Component Matching (No sub-pattern captures)
 
+### a. The Regex Wildcard Matching Problem
+
 The solution to the implementation of baseline trust schema component matching is a well-known problem, the solution being the algorithmic technique *dynamic programming*.
 
 Resources to learn about this problem, as well as the solution currently implemented inside of the library, are listed below (there will also be a walk-through of an example pattern to name match given later in this section):
@@ -71,6 +73,9 @@ Essentially, the presence of wildcard sequence matching (in this case, the <>\* 
 
 As a brief illustrative example, imagine trying to match the pattern <>\*<test> against the name /whatever/test. Should this fail, since the <>\* captures both /whatever and /test, and then leaves no other name component for the <test> pattern component, or should this succeed since <>\* can just capture /whatever and let the <test> pattern component capture /test? Clearly, it should succeed, but without enumerating all possible matches of pattern to name, it is impossible to tell what the value that <>\* captures should be.
 
-The main problem is that checking every possible name-to-pattern match for a given pattern-name pair would be far too computationally expensive if done in the naive way; *dynamic programming* allows one to check all possible name-to-pattern matches with a reasonable time complexity, by using the solutions of smaller sub-matches to solve larger matches, and thereby reduce the work done by the algorithm.
+The main problem is that checking every possible name-to-pattern match for a given pattern-name pair would be far too computationally expensive if done in the naive way; *dynamic programming* allows one to check all possible name-to-pattern matches with a reasonable time complexity, by using the solutions of smaller sub-matches to solve larger 
+matches, and thereby reduce the work done by the algorithm.
+
+### b. A Walk-through of the Current Regex Checking Implementation
 
 Below will be given a walk-through of an example name to pattern match, in order to illustrate how the general regex wildcard matching solution has been adapted for this library.
