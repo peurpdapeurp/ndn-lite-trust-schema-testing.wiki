@@ -19,4 +19,4 @@ In the next sections, the logic and algorithms used by the implementation will b
 
 To help the reader, below is given a summary of concepts from the schematized trust paper, as well as how they are mapped into the implementation.
 
-
+<a href="url"><img src="https://github.com/peurpdapeurp/ndn-lite-trust-schema-testing/blob/master/wiki_pics/schematized_trust_table_1.png" align="center" height="380.43" width="600" ></a>
