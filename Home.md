@@ -11,7 +11,7 @@ The goal of this implementation is to be simple, small, and functional. As such,
 The rest of the implementation description is split into the following sections:
 * **I. Brief Overview of Schematized Trust Concepts in this Implementation**
   * contains brief review of concepts from the schematized trust paper, describes how they are implemented / represented in the library
-* **II. Implementation of Baseline Regex Matching**
+* **II. Implementation of Baseline Trust Schema Component Matching (No sub-pattern captures)**
   * the solution for baseline regex matching is described (i..e, how to match the pattern <>\*<test> with the name \<hi\>\<there\>\<test\>). 
 * **III. Implementation of Sub-pattern Group Capture**
   * the solution for sub-pattern group capture is described (i.e., given a pattern (<>\*)<test> and a name /this/is/a/test, how to recover the value of the (<>\*) sub-pattern group capture, which in this case would be /this/is/a). 
@@ -58,4 +58,8 @@ Above is given Table 1 from the schematized trust paper linked in the introducti
 
 It should also be noted that there is an extra implementation-specific component, the NDN_TRUST_SCHEMA_PADDING_COMPONENT, which is used to store sub-pattern match related information. A more detailed description of how this component assists in sub-pattern matching is given in a later section.
 
-## II. Implementation of Baseline Regex Matching
+## II. Implementation of Baseline Trust Schema Component Matching (No sub-pattern captures)
+
+The solution to the implementation of baseline trust schema component matching is a well-known problem, the solution being the algorithmic technique *dynamic programming*.
+
+Essentially, the presence of wildcard sequence matching (in this case, the <>\* component) necessitates the checking of every possible name-to-pattern match in order to correctly get the value of a <>\* pattern component. As a brief illustrative example, imagine trying to match the pattern <>\*<test> against the name /whatever/test. Should this fail, since the <>\* captures both /whatever and /test, and then leaves no other name component for the <test> pattern component, or should this succeed since <>\* can just capture /whatever and let the <test> pattern component capture /test? Clearly, it should succeed, but without enumerating all possible matches of pattern to name, it is impossible to tell what the value that <>\* captures should be.
