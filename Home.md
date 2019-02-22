@@ -32,7 +32,7 @@ In the implementation, these elements of a schematized trust pattern definition 
 
 <a href="url"><img src="https://github.com/peurpdapeurp/ndn-lite-trust-schema-testing/blob/master/wiki_pics/schematized_trust_table_1.png" align="center" height="277" width="434" ></a>
 
-Above is given Table 1 from the schematized trust paper linked in the introduction, which shows the different types of trust schema pattern components. The current implementation supports all of them, and a brief description of each, as well as any limitations in its functionality in the current implementation, are given below.
+Above is given Table 1 from the schematized trust paper linked in the introduction, which shows the different types of trust schema pattern components. The implementation will support all of them, and a brief description of each, as well as any limitations in its functionality in the current implementation, are given below.
 
 * <*name-value*> (NDN_TRUST_SCHEMA_SINGLE_NAME_COMPONENT)
   * this is a single name component, so it will match any single name component with the same value as it (i.e., <test> will match /test but not /orange)
