@@ -12,7 +12,7 @@ The rest of the implementation description is split into the following sections:
 * **I. Brief Overview of Schematized Trust Concepts in this Implementation**
   * contains brief review of concepts from the schematized trust paper, describes how they are implemented / represented in the library
 * **II. Implementation of Baseline Trust Schema Component Matching (No sub-pattern captures)**
-  * the solution for baseline regex matching is described (i..e, how to match the pattern <>\*\<test\> with the name \<hi\>\<there\>\<test\>). 
+  * the solution for baseline regex matching is described (i..e, how to match the pattern <>\*\<test\> with the name /hi/there/test). 
 * **III. Implementation of Sub-pattern Group Capture**
   * the solution for sub-pattern group capture is described (i.e., given a pattern (<>\*)\<test\> and a name /this/is/a/test, how to recover the value of the (<>\*) sub-pattern group capture, which in this case would be /this/is/a). 
 * **IV. Implementation of Sub-pattern Group Capture Referencing**
