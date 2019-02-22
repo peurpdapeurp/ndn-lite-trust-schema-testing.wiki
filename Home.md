@@ -15,3 +15,8 @@ In the next sections, the logic and algorithms used by the implementation will b
 * Third, the solution for sub-pattern group capture referencing will be described (i.e., given a rule with data name pattern (<>*)<apple> and a key name pattern \0<banana>, how to correctly accept (data name, key name) pairs of the form (/*arbitrary-prefix*/apple, /*arbitrary-prefix*/banana), where both *arbitrary-prefix*'s are the exact same name.
 * Fourth, the solution for rule referencing will be described (i.e., given a rule with data name pattern <test>*(<>*)<test> and key name pattern rule_reference(\0), how to invoke the rule_reference rule to check the key's name against its key locator name while also passing in the value of (<>*) for the 0th sub-pattern match in the rule_reference rule's data name)
 
+## Brief Review of Concepts in Schematized Trust
+
+To help the reader, below is given a summary of concepts from the schematized trust paper, as well as how they are mapped into the implementation.
+
+
