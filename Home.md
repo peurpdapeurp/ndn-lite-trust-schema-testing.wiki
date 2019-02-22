@@ -80,7 +80,7 @@ matches, and thereby reduce the work done by the algorithm.
 
 ### b. A Walk-through of the Current Regex Checking Implementation
 
-** Need to insert figure for walk-through of baseline regex solution here **
+**Need to insert figure for walk-through of baseline regex solution here**
 
 ### III. Implementation of Sub-pattern Group Capture
 
@@ -94,13 +94,13 @@ A walk-through of the modified algorithm that allows for sub-pattern recognition
 
 ### a. Walk-through of Modified Baseline Regex Matching Solution To Allow For Sub-pattern Group Capture
 
-** Need to insert figure for walk-through of modified baseline regex solution here **
+**Need to insert figure for walk-through of modified baseline regex solution here**
 
 ### b. How this Algorithm has been Implemented
 
 The indexing information described in the algorithm above is encoded in trust schema pattern components using a one-byte bit-field. The values of this bit-field for trust schema pattern components is populated upon initialization of a schema pattern, and the values that this bit-field encodes are shown in the figure below:
 
-** Need to insert figure for sub-pattern match bit-field below **
+**Need to insert figure for sub-pattern match bit-field below**
 
 In order to assist in the implementation of this algorithm, the *padding schema pattern component* was added. This allows for the storage of sub-pattern capture indexing information if a sub-pattern match is at the beginning or end of the pattern.
 
