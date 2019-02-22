@@ -80,7 +80,7 @@ matches, and thereby reduce the work done by the algorithm.
 
 ### b. A Walk-through of the Current Regex Checking Implementation
 
-Below will be given a walk-through of an example name to pattern match, in order to illustrate how the general regex wildcard matching solution has been adapted for this library.
+** Need to insert figure for walk-through of baseline regex solution here **
 
 ### III. Implementation of Sub-pattern Group Capture
 
@@ -93,6 +93,8 @@ The key fact that allows for this solution is that the results table of the *dyn
 A walk-through of the modified algorithm that allows for sub-pattern recognition is given below; the details of implementation will be described afterwards.
 
 ### a. Walk-through of Modified Baseline Regex Matching Solution To Allow For Sub-pattern Group Capture
+
+** Need to insert figure for walk-through of modified baseline regex solution here **
 
 ### b. How this Algorithm has been Implemented
 
