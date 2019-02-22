@@ -51,6 +51,6 @@ Above is given Table 1 from the schematized trust paper linked in the introducti
   * this is a rule reference
   * *this is still in development*
 
-It should also be noted that there is an extra implementation-specific component, the NDN_TRUST_SCHEMA_PADDING_COMPONENT, which is used for sub-pattern match related information. A more detailed description of how this component assists in sub-pattern matching is given in a later section.
+It should also be noted that there is an extra implementation-specific component, the NDN_TRUST_SCHEMA_PADDING_COMPONENT, which is used to store sub-pattern match related information. A more detailed description of how this component assists in sub-pattern matching is given in a later section.
 
 
