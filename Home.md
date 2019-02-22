@@ -88,4 +88,8 @@ The solution for sub-pattern group capture has been built on top of the solution
 
 The general idea is to backtrack the results table created by the *dynamic programming* solution for the baseline regex matching in order to populate a data structure containing indexing information for sub-matches. This allows for the recovery of what the actual value of a sub-pattern match was.
 
-For example, given a name (<>\*)\<test\> and a 
+The key fact that allows for this solution is that the results table of the *dynamic programming* solution for baseline regex matching encodes the values of all sub-matches of larger matches, meaning the values of smaller sub-matches can be recovered if given the pattern, the name, and the associated results table.
+
+A walk-through of the modified algorithm that allows for sub-pattern recognition is given below; the details of implementation will be described afterwards.
+
+### a. Walk-through of Modified Baseline Regex Matching Solution To Allow For Sub-pattern Group Capture
