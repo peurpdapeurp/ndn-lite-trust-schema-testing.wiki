@@ -17,6 +17,37 @@ In the next sections, the logic and algorithms used by the implementation will b
 
 ## Brief Review of Concepts in Schematized Trust
 
-To help the reader, below is given a summary of concepts from the schematized trust paper, as well as how they are mapped into the implementation.
+To help the reader, the following sections give a summary of concepts from the schematized trust paper, as well as how they are mapped into the implementation.
+
+### How Trust Schemas are Represented
+
+In the implementation, these elements of a schematized trust pattern definition are considered *ndn_trust_schema_pattern_component*'s. A grouping of these pattern components together creates an *ndn_trust_schema_pattern*. A grouping of two pattern's, one for a data name pattern and one for a key name pattern, creates an *ndn_trust_schema_rule*. A rule can be used to check a pair of *ndn_name_t*'s, interpreting one as a data name and one as a key name, to see if they are a match based on the rule's data name pattern and key name pattern.
+
+### Brief Description of Different Trust Schema Pattern Components
 
 <a href="url"><img src="https://github.com/peurpdapeurp/ndn-lite-trust-schema-testing/blob/master/wiki_pics/schematized_trust_table_1.png" align="center" height="277" width="434" ></a>
+
+Above is given Table 1 from the schematized trust paper linked in the introduction, which shows the different types of trust schema pattern components. The current implementation supports all of them, and a brief description of each, as well as any limitations in its functionality in the current implementation, are given below.
+
+* <> (NDN_TRUST_SCHEMA_WILDCARD_NAME_COMPONENT)
+  * this is a single wildcard component, so it will match with any single name component (but will not match zero name components, i.e. a pattern <><> would not match the name /test)
+  * this fully functions as expected
+* <>* (NDN_TRUST_SCHEMA_WILDCARD_NAME_COMPONENT_SEQUENCE)
+  * this is a wildcard name component sequence, meaning zero or more name components are matched
+  * this fully functions as expected
+* \n (NDN_TRUST_SCHEMA_SUBPATTERN_INDEX)
+  * this is a sub-pattern index reference
+  * *this is still in development*
+* [func] (NDN_TRUST_SCHEMA_WILDCARD_SPECIALIZER)
+  * this is a wildcard specializer; func can be replaced with a regex expression, and this component will only match single name components whose values match that regex expression
+  * functionality of this component is limited by the limitations of the tiny-regex-c library; regex expressions not supported by that library will give false negatives
+* (...)
+  * this is a sub-pattern group capture
+  * *this is still in development*
+* rule(arg1, arg2...) (NDN_TRUST_SCHEMA_RULE_REF)
+  * this is a rule reference
+  * *this is still in development*
+
+It should also be noted that there is an extra implementation-specific component, the NDN_TRUST_SCHEMA_PADDING_COMPONENT, which is used for sub-pattern match related information. A more detailed description of how this component assists in sub-pattern matching is given in a later section.
+
+
