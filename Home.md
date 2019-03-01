@@ -56,27 +56,9 @@ Above is given Table 1 from the schematized trust paper linked in the introducti
   * this is a rule reference
   * *this is still in development*
 
-It should also be noted that there is an extra implementation-specific component, the NDN_TRUST_SCHEMA_PADDING_COMPONENT, which is used to store sub-pattern match related information. A more detailed description of how this component assists in sub-pattern matching is given in a later section.
-
 ## II. Implementation of Baseline Trust Schema Component Matching (No sub-pattern captures)
 
 ### a. The Regex Wildcard Matching Problem
-
-The solution to the implementation of baseline trust schema component matching is a well-known problem, the solution being the algorithmic technique *dynamic programming*.
-
-Resources to learn about this problem, as well as the solution currently implemented inside of the library, are listed below (there will also be a walk-through of an example pattern to name match given later in this section):
-* a text description of the problem and algorithm: https://www.geeksforgeeks.org/wildcard-pattern-matching/
-* a practice problem to try to implement the solution yourself: https://leetcode.com/problems/wildcard-matching/
-* a helpful video on the algorithm: https://www.youtube.com/watch?v=3ZDZ-N0EPV0
-
-Essentially, the presence of wildcard sequence matching (in this case, the <>\* component) necessitates the checking of every possible name-to-pattern match in order to correctly get the value of a <>\* pattern component. 
-
-As a brief illustrative example, imagine trying to match the pattern <>\*<test> against the name /whatever/test. Should this fail, since the <>\* captures both /whatever and /test, and then leaves no other name component for the \<test\> pattern component, or should this succeed since <>\* can just capture /whatever and let the \<test\> pattern component capture /test? 
-
-Clearly it should succeed, but without enumerating all possible matches of pattern to name it is impossible to tell what the value that <>\* captures should be.
-
-The main problem in checking every possible name-to-pattern match for a given pattern-name pair is that it is far too computationally expensive if done in the naive way; *dynamic programming* allows one to check all possible name-to-pattern matches with a reasonable time complexity, by using the solutions of smaller sub-matches to solve larger 
-matches, and thereby reduce the work done by the algorithm.
 
 ### b. A Walk-through of the Current Regex Checking Implementation
 
@@ -85,12 +67,6 @@ matches, and thereby reduce the work done by the algorithm.
 ### III. Implementation of Sub-pattern Group Capture
 
 The solution for sub-pattern group capture has been built on top of the solution for baseline regex matching. 
-
-The general idea is to backtrack the results table created by the *dynamic programming* solution for the baseline regex matching in order to populate a data structure containing indexing information for sub-matches. This allows for the recovery of what the actual value of a sub-pattern match was.
-
-The key fact that allows for this solution is that the results table of the *dynamic programming* solution for baseline regex matching encodes the values of all sub-matches of larger matches, meaning the values of smaller sub-matches can be recovered if given the pattern, the name, and the associated results table.
-
-A walk-through of the modified algorithm that allows for sub-pattern recognition is given below; the details of implementation will be described afterwards.
 
 ### a. Walk-through of Modified Baseline Regex Matching Solution To Allow For Sub-pattern Group Capture
 
@@ -101,8 +77,6 @@ A walk-through of the modified algorithm that allows for sub-pattern recognition
 The indexing information described in the algorithm above is encoded in trust schema pattern components using a one-byte bit-field. The values of this bit-field for trust schema pattern components is populated upon initialization of a schema pattern, and the values that this bit-field encodes are shown in the figure below:
 
 **Need to insert figure for sub-pattern match bit-field below**
-
-In order to assist in the implementation of this algorithm, the *padding schema pattern component* was added. This allows for the storage of sub-pattern capture indexing information if a sub-pattern match is at the beginning or end of the pattern.
 
 ### IV. Implementation of Sub-pattern Group Capture Referencing
 
