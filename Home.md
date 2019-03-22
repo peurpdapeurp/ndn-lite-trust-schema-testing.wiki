@@ -68,13 +68,9 @@ The code from which the library's implementation has been translated can be foun
 
 ### III. Implementation of Sub-pattern Group Capture
 
-The solution for sub-pattern group capture has been built on top of the solution for baseline regex matching. 
+The solution for sub-pattern group capture has been built on top of the solution for baseline regex matching.
 
-### a. Walk-through of Modified Baseline Regex Matching Solution To Allow For Sub-pattern Group Capture
 
-**Need to insert figure for walk-through of modified baseline regex solution here**
-
-### b. How this Algorithm has been Implemented
 
 The indexing information described in the algorithm above is encoded in trust schema pattern components using a one-byte bit-field. The values of this bit-field for trust schema pattern components is populated upon initialization of a schema pattern, and the values that this bit-field encodes are shown in the figure below:
 
