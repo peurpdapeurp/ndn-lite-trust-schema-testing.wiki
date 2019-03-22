@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This repository contains a test implementation for schematized trust (which is described in this paper https://named-data.net/wp-content/uploads/2015/11/schematizing_trust_ndn.pdf) for the NDN-Lite library. It is suggested to read this paper before reading this description of the NDN-Lite implementation of schematized trust.
+The implementation of schematized trust is based on this paper https://named-data.net/wp-content/uploads/2015/11/schematizing_trust_ndn.pdf. It is suggested to read this paper before reading the description of the NDN-Lite implementation of schematized trust.
 
 This implementation uses the tiny-regex-c library (which can be found here https://github.com/kokke/tiny-regex-c) for basic regex search functionality (i.e., checking for wildcard specializer matches); the higher level schematized trust parsing functionalities (like checking for wildcard name component sequences, wildcard specializers, etc) are implemented on top of this.
 
@@ -58,11 +58,13 @@ Above is given Table 1 from the schematized trust paper linked in the introducti
 
 ## II. Implementation of Baseline Trust Schema Component Matching (No sub-pattern captures)
 
-### a. The Regex Wildcard Matching Problem
+The baseline trust schema component matching is highly similar to the regex wildcard matching problem, which is described here: https://www.geeksforgeeks.org/wildcard-pattern-matching/
 
-### b. A Walk-through of the Current Regex Checking Implementation
+The solution currently implemented is based heavily on a solution contributed by a user on Leetcode for this problem, which is a greedy algorithm that allows for a simpler solution to sub-pattern matching and referencing.
 
-**Need to insert figure for walk-through of baseline regex solution here**
+The explanation for this solution can be found here: https://leetcode.com/problems/wildcard-matching/discuss/195150/Non-DP-O(N)-single-pass-solution-(requires-a-pass-through-the-pattern)
+
+The code from which the library's implementation has been translated can be found here: https://leetcode.com/problems/wildcard-matching/discuss/129323/O(n)-simple-java
 
 ### III. Implementation of Sub-pattern Group Capture
 
